@@ -1,0 +1,51 @@
+#include <stdio.h>
+#define N_PRATOS 3
+#define N_BEBIDAS 3
+#define N_SOBREMESAS 3
+#define DESCONTO_LIMITE 50.0f
+#define TAXA_DESCONTO 0.10f
+
+int main() {
+    char *pratos[N_PRATOS] = {"Lasanha", "Feijoada", "Bife acebolado"};
+    float precoPratos[N_PRATOS] = {20.0f, 25.0f, 18.0f};
+    int qtdPratos[N_PRATOS] = {0};
+
+    char *bebidas[N_BEBIDAS] = {"Suco", "Refrigerante", "Agua"};
+    float precoBebidas[N_BEBIDAS] = {5.0f, 6.0f, 3.0f};
+    int qtdBebidas[N_BEBIDAS] = {0};
+
+    char *sobremesas[N_SOBREMESAS] = {"Pudim", "Sorvete", "Fruta"};
+    float precoSobremesas[N_SOBREMESAS] = {8.0f, 10.0f, 6.0f};
+    int qtdSobremesas[N_SOBREMESAS] = {0};
+
+    int opcao = 0, escolha, qtd;
+    float total = 0.0f, subtotal;
+
+    printf("=== Bem-vindo ao Cardapio Digital ===\n");
+    do {
+        printf("\n1 - Pratos\n2 - Bebidas\n3 - Sobremesas\n4 - Finalizar\nOpcao: ");
+        scanf("%d", &opcao);
+        switch(opcao) {
+            case 1:
+                printf("\nPratos:\n");
+                for(int i=0; i<N_PRATOS; i++)
+                    printf("%d - %s (R$%.2f)\n", i+1, pratos[i], precoPratos[i]);
+                printf("Escolha: "); scanf("%d", &escolha);
+                if(escolha > 0 && escolha <= N_PRATOS) {
+                    printf("Quantidade: "); scanf("%d", &qtd);
+                    qtdPratos[escolha-1]+=qtd;
+                    subtotal = precoPratos[escolha-1]*qtd;
+                    total+=subtotal;
+                }
+                break;
+            case 4: printf("\nFinalizando...\n"); break;
+        }
+    } while(opcao != 4);
+
+    printf("\nTotal: R$%.2f\n", total);
+    if(total >= DESCONTO_LIMITE) {
+        float desconto = total*TAXA_DESCONTO;
+        printf("Desconto: R$%.2f\nTotal com desconto: R$%.2f\n", desconto, total-desconto);
+    }
+    return 0;
+}
